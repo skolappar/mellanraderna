@@ -20,7 +20,7 @@ button{font-family:inherit;touch-action:manipulation;cursor:pointer}
 /* ---------- startskärm ---------- */
 #startskarm{position:fixed;inset:0;display:grid;place-items:center;background:var(--papper);z-index:50;overflow:auto;padding:16px}
 .startinre{max-width:700px;width:100%;text-align:center;padding:8px 4px 20px}
-#startkotte svg{width:104px;height:104px;display:block;margin:0 auto 4px}
+#startkotte svg, #startkotte img{width:104px;height:104px;display:block;margin:0 auto 4px}
 h1{font-size:1.9rem;margin:.2rem 0 .4rem;letter-spacing:.4px}
 .starttext{font-size:1.05rem;line-height:1.5;color:var(--ink);margin:.5rem 0;text-align:left}
 .starttext.liten{color:var(--damp);font-size:.95rem;text-align:center}
@@ -45,9 +45,9 @@ h1{font-size:1.9rem;margin:.2rem 0 .4rem;letter-spacing:.4px}
 /* ---------- spelplan ---------- */
 #spel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px;padding:8px 14px 10px;overflow:hidden}
 #textkort{position:relative;background:#fff;border:1px solid var(--kant);border-radius:16px;
-  padding:12px 16px 10px 78px;flex:0 1 auto;min-height:0;overflow:auto}
+  padding:12px 16px 10px 16px;flex:0 1 auto;min-height:0;overflow:auto}
 #kotten{position:absolute;left:12px;top:12px;width:54px;height:54px}
-#kotten svg{width:54px;height:54px;display:block}
+#kotten svg, #kotten img{width:54px;height:54px;display:block}
 #texten{font-size:1.12rem;line-height:1.5;margin:0 0 6px}
 #lasIgen{align-self:flex-start;min-height:44px;font-size:.95rem;background:#F2ECE0;color:var(--ink);
   border:1px solid var(--kant);border-radius:10px;padding:6px 14px}
@@ -69,7 +69,7 @@ h1{font-size:1.9rem;margin:.2rem 0 .4rem;letter-spacing:.4px}
 /* ---------- slutruta (ogenomskinlig, täcker HUD) ---------- */
 #ruta{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--papper)}
 .ruteinre{text-align:center;padding:20px}
-#rutaKotte svg{width:132px;height:132px;display:block;margin:0 auto 8px}
+#rutaKotte svg, #rutaKotte img{width:132px;height:132px;display:block;margin:0 auto 8px}
 #rutaText{font-size:1.25rem;margin:.4rem 0;color:var(--ink)}
 #rutaSiffra{font-size:2rem;font-weight:800;color:var(--guld);margin:.2rem 0 .8rem}
 #rutaKnapp{min-height:72px;min-width:120px;font-size:1.6rem;background:var(--accent);color:#fff;
@@ -78,17 +78,20 @@ h1{font-size:1.9rem;margin:.2rem 0 .4rem;letter-spacing:.4px}
 @media (max-width:520px){
   #hud{padding-left:84px;gap:8px}
   #spel{padding:0 10px 8px;gap:8px}
-  #textkort{padding:10px 12px 8px 66px}
-  #kotten,#kotten svg{width:44px;height:44px}
+  #textkort{padding:10px 12px 8px 12px}
+  #kotten, #kotten svg, #kotten img{width:44px;height:44px}
   #texten{font-size:1.02rem}
   #fragan{font-size:1.1rem}
   #svar button{min-height:56px;font-size:1rem}
 }
 @media (min-width:900px){
-  #textkort{padding-left:96px}
-  #kotten,#kotten svg{width:64px;height:64px;left:16px;top:16px}
+  #textkort{padding-left:20px}
+  #kotten, #kotten svg, #kotten img{width:64px;height:64px;left:16px;top:16px}
   #texten{font-size:1.22rem}
 }
 @media (prefers-reduced-motion: reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* åk 7–9: no Kotten figure */
+#kotten,#rutaKotte,#startkotte{display:none !important}
