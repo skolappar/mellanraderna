@@ -9,7 +9,7 @@ const $ = (s) => document.querySelector(s);
 
 const S = {
   niva: 1, i: 0, stjarnor: [0, 0, 0], forsok: 0,
-  ljud: true, klar: false, svar: [], ratt: 0, last: -1
+  ljud: true, klar: false, svar: [], ratt: 0, last: -1, nivaStart: 0
 };
 
 function tala(text) {
@@ -182,6 +182,7 @@ function visaRuta(text, siffra, knappText, fn) {
 function startaNiv(n) {
   S.niva = n;
   S.i = 0;
+  S.stjarnor[n - 1] = 0; /* replaying a level must not push the total past 15 */
   S.klar = false;
   $('#ruta').hidden = true;
   $('#startskarm').hidden = true;
@@ -191,12 +192,15 @@ function startaNiv(n) {
   skicka('level', n);
   tala(D.fraser['n' + n]);
   visa(true);
+  /* the first text and its question once the level intro has been read (the question was never read before) */
+  const nr = ++S.nivaStart;
   setTimeout(function () {
-    if (S.niva === n && !S.klar) {
+    window.__rostNar(function () {
+      if (nr !== S.nivaStart || S.niva !== n || S.i !== 0 || S.klar) return;
       const u = uppgift();
-      if (u) tala(u.text);
-    }
-  }, 2400);
+      if (u) { tala(u.text); tala(u.fraga); }
+    });
+  }, 300);
 }
 
 /* ---------- start ---------- */
@@ -204,8 +208,8 @@ function init() {
   $('#startkotte').innerHTML = kotten('hejar');
   $('#spela').addEventListener('click', function () {
     skicka('round_start');
-    startaNiv(1);
     tala(D.fraser.start);
+    startaNiv(1);
   });
   $('#nasta').addEventListener('click', nasta);
   $('#lasIgen').addEventListener('click', function () {

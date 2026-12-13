@@ -94,7 +94,7 @@ window.MR = {
       fraga: 'Vad känner farmor?',
       svar: ['Hon är glad att hon får bjuda.', 'Hon vill helst att ingen tar av kakan.', 'Hon är besviken på besöket.'],
       ratt: 0,
-      forklaring: 'Hon ställer fram fatet, säger att det är nytt och log. Uppmaningen och leendet visar glädje – inte orden om kakan.'
+      forklaring: 'Hon ställer fram fatet, säger att det är nytt och ler. Uppmaningen och leendet visar glädje – inte orden om kakan.'
     },
     {
       niva: 2,
